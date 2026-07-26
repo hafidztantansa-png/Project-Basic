@@ -1,0 +1,187 @@
+!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lirik Terminal</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+ 
+  body {
+    background: #0d1117;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Consolas', 'Courier New', monospace;
+  }
+ 
+  .spotify-embed {
+    max-width: 600px;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+ 
+  .terminal {
+    background: #1e1e1e;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    overflow: hidden;
+  }
+ 
+  .terminal-header {
+    background: #333;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+ 
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  .dot.red { background: #ff5f56; }
+  .dot.yellow { background: #ffbd26e; }
+  .dot.green { background: #27c93f; }
+ 
+  .terminal-title {
+    color: #ccc;
+    font-size: 13px;
+    margin-left: 8px;
+  }
+ 
+  .terminal-body {
+    padding: 20px;
+    min-height: 320px;
+    max-height: 420px;
+    overflow-y: auto;
+    color: #0f0;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+ 
+  .terminal-body::-webkit-scrollbar {
+    width: 6px;
+  }
+  .terminal-body::-webkit-scrollbar-thumb {
+    background: #27c93f;
+    border-radius: 10px;
+  }
+ 
+  .prompt {
+    color: #569cd6;
+  }
+ 
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: #0f0;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+ 
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+ 
+  .line-output {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style>
+</head>
+<body>
+ 
+  <div class="spoy-embed">
+    <iframe style="border-radius:12px" 
+      src="d:\tiktokio.com1784998807_CaNvbtgV6IPNRVxrTkDX.mp3" 
+      width="100%" 
+      height="152" 
+      frameBorder="0" 
+      allowfullscreen="" 
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+      loading="lazy">
+    </iframe>
+  </div>
+ 
+  <div class="terminal">
+    <div class="terminal-header">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+      <div class="terminal-title">lirik.js — running</div>
+    </div>
+    <div class="terminal-body" id="terminalBody"></div>
+  </div>
+ 
+  <script>
+    // Ganti isi array ini dengan lirik lagu kamu sendiri,
+    // satu baris lirik = satu elemen array
+    const lyrics = [
+      "[]",
+      "[I remembered I loved you]",
+      "[Came back when it mattered, I saw you]",
+      "[Standing there in the light of the window]",
+      "[Wearing that same smile]",
+      "[Man, it's been a while]"
+    
+    ];
+ 
+    const terminalBody = document.getElementById('terminalBody');
+    let lineIndex = 0;
+    let charIndex = 0;
+    let currentLineEl = null;
+ 
+    // Kecepatan ngetik per karakter (ms)
+    const typeSpeed = 40;
+    // Jeda antar baris lirik (ms)
+    const lineDelay = 600;
+ 
+    function typeNextChar() {
+      if (lineIndex >= lyrics.length) return;
+ 
+      if (charIndex === 0) {
+        currentLineEl = document.createElement('div');
+        currentLineEl.className = 'line-output';
+        currentLineEl.innerHTML = '<span class="prompt">&gt;</span> ';
+        terminalBody.appendChild(currentLineEl);
+      }
+ 
+      const fullLine = lyrics[lineIndex];
+ 
+      if (charIndex < fullLine.length) {
+        currentLineEl.innerHTML =
+          '<span class="prompt">&gt;</span> ' +
+          fullLine.substring(0, charIndex + 1) +
+          '<span class="cursor"></span>';
+        charIndex++;
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+        setTimeout(typeNextChar, typeSpeed);
+      } else {
+        currentLineEl.innerHTML =
+          '<span class="prompt">&gt;</span> ' + fullLine;
+        lineIndex++;
+        charIndex = 0;
+        setTimeout(typeNextChar, lineDelay);
+      }
+    }
+ 
+    typeNextChar();
+  </script>
+  <git version/>
+ 
+</body>
+</html>
+ 
